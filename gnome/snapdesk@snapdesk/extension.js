@@ -71,12 +71,6 @@ export default class SnapDeskExtension extends Extension {
     enable() {
         this._snapped = []; // {window, content, x, y, width, height}
         this._running = null;
-        this._wm = new Gio.Settings({schema_id: 'org.gnome.desktop.wm.keybindings'});
-        this._wm.set_strv('show-desktop',
-            this._wm.get_strv('show-desktop').filter(k => k.toLowerCase() !== '<super>d'));
-        Main.wm.addKeybinding('snap-key', this.getSettings(),
-            Meta.KeyBindingFlags.IGNORE_AUTOREPEAT, Shell.ActionMode.NORMAL,
-            () => this._toggle());
         this._dbus = Gio.DBusExportedObject.wrapJSObject(IFACE, {
             Toggle: () => {
                 if (Main.actionMode === Shell.ActionMode.NORMAL)
@@ -87,13 +81,9 @@ export default class SnapDeskExtension extends Extension {
     }
 
     disable() {
-        Main.wm.removeKeybinding('snap-key');
         this._dbus.unexport();
         this._dbus = null;
         this._finish();
-        // don't leave windows stranded if the extension goes away
-        this._wm.set_strv('show-desktop', [...this._wm.get_strv('show-desktop'), '<Super>d']);
-        this._wm = null;
         this._snapped = null;
     }
 

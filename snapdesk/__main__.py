@@ -74,7 +74,7 @@ def main(argv=None):
             print('sound is ' + ('on' if sound.enabled() else 'off'))
         elif args.mode == 'demo':
             if sys.platform != 'win32':
-                raise SystemExit('demo is for Windows; on Linux press Win+D')
+                raise SystemExit('demo is for Windows; on Linux snap your fingers')
             from . import dust
             dust.demo()
         elif args.mode == 'uninstall':

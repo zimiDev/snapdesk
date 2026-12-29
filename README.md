@@ -102,7 +102,6 @@ Open the **Terminal** app and run these one block at a time.
     pipx ensurepath
     mkdir -p ~/.local/share/gnome-shell/extensions
     cp -r gnome/snapdesk@snapdesk ~/.local/share/gnome-shell/extensions/
-    glib-compile-schemas ~/.local/share/gnome-shell/extensions/snapdesk@snapdesk/schemas
 
 **4. Log out and log in again.** This is required.
 
@@ -120,12 +119,11 @@ For Uzbek instructions during teaching use `snapdesk calibrate --lang uz`.
 |---|---|
 | Snap | the screen is cleared |
 | Snap again | your windows come back |
-| Press **Win+D** (the **Super** key on Linux) | the same, from the keyboard |
 
 The windows crumble to dust one by one. On Windows the effect needs OpenGL 3.3
 (almost any computer with its graphics driver installed); without it the windows
-are simply minimised. **Win+D** on Windows is the ordinary Windows shortcut, with
-no dust. Windows of programs run as administrator are not minimised.
+are simply minimised. **Win+D** (**Super+D** on Linux) stays your system's ordinary
+show-desktop shortcut, with no dust. Windows of programs run as administrator are not minimised.
 Wait about 3 seconds between snaps.
 
 ## Controls
@@ -160,7 +158,12 @@ Keep the extracted folder: you need these files later.
     git pull
     pipx install --force .
     cp -r gnome/snapdesk@snapdesk ~/.local/share/gnome-shell/extensions/
-    glib-compile-schemas ~/.local/share/gnome-shell/extensions/snapdesk@snapdesk/schemas
+
+An earlier version took over **Super+D** on Linux. If it does not show the desktop,
+run this **after logging in again** (Ubuntu default; it replaces any custom keys for
+showing the desktop):
+
+    gsettings reset org.gnome.desktop.wm.keybindings show-desktop
 
 **Remove:**
 
