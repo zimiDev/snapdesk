@@ -1,8 +1,45 @@
-# snapdesk 🫰
+<div align="center">
 
-**Snap your fingers and your screen clears. Snap again and everything comes back.**
+# 🫰 snapdesk
 
-[O'zbekcha qo'llanma](README.uz.md)
+### Snap your fingers. Your desktop turns to dust.
+
+**One snap clears the screen. Another brings everything back.** No keys, no mouse.
+
+[![CI](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml)
+![Windows](https://img.shields.io/badge/Windows-supported-0078D4)
+![Linux GNOME 50](https://img.shields.io/badge/Linux-GNOME%2050-E8772E)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[**Install on Windows**](#install-on-windows) · [**Install on Linux**](#install-on-linux-gnome-50) · [O'zbekcha](README.uz.md)
+
+<img src="https://media1.tenor.com/m/b6kW91rBZokAAAAC/thanos-thanos-snap.gif" width="600" alt="Thanos snapping his fingers">
+
+<sub>Thanos, <i>Avengers: Endgame</i> © Marvel · GIF via Tenor. snapdesk is a fan-inspired project, not affiliated with Marvel.</sub>
+
+</div>
+
+## See it in action
+
+Boss walking by? Screen full of tabs? Just want to feel powerful? **Snap.**
+
+<div align="center">
+
+<img src="assets/demo.gif" width="700" alt="Windows crumbling to dust one by one, then returning">
+
+<sub>Illustration of the dust effect on Linux (GNOME). On Windows, windows minimise instead.</sub>
+
+</div>
+
+## Why snapdesk
+
+| | |
+|---|---|
+| 🫰 **Hands-free** | Your microphone hears the snap |
+| ✨ **Movie-style** | On Linux, windows crumble one by one, with a dust whoosh |
+| 🧠 **Learns your snap** | Teach it once, so it can tell a snap from a clap |
+| 🔒 **Private** | Nothing is recorded or sent anywhere |
+| 🆓 **Free** | Open source, MIT license |
 
 ## Install on Windows
 
@@ -19,6 +56,8 @@ To remove it, double-click **uninstall.bat**.
 
 ## Install on Linux (GNOME 50)
 
+    git clone https://github.com/zimiDev/snapdesk
+    cd snapdesk
     pipx install .
     cp -r gnome/snapdesk@snapdesk ~/.local/share/gnome-shell/extensions/
     glib-compile-schemas ~/.local/share/gnome-shell/extensions/snapdesk@snapdesk/schemas
@@ -81,3 +120,11 @@ On Windows the program is in `%LOCALAPPDATA%\snapdesk\venv\Scripts\snapdesk.exe`
 ## License
 
 MIT
+
+---
+
+<div align="center">
+
+**Liked it? Give the repo a ⭐ and snap responsibly. 🫰**
+
+</div>

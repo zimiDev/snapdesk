@@ -1,8 +1,45 @@
-# snapdesk 🫰
+<div align="center">
 
-**Barmog'ingizni qarsillating (snap) va ekran bo'shaydi. Yana bir snap qilsangiz, hammasi qaytadi.**
+# 🫰 snapdesk
 
-[English](README.md)
+### Barmog'ingizni qarsillating. Ish stolingiz kulga aylanadi.
+
+**Bitta snap ekranni bo'shatadi. Yana biri hammasini qaytaradi.** Klaviaturasiz, sichqonchasiz.
+
+[![CI](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml)
+![Windows](https://img.shields.io/badge/Windows-supported-0078D4)
+![Linux GNOME 50](https://img.shields.io/badge/Linux-GNOME%2050-E8772E)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[**Windows'ga o'rnatish**](#windowsga-ornatish) · [**Linux'ga o'rnatish**](README.md#install-on-linux-gnome-50) · [English](README.md)
+
+<img src="https://media1.tenor.com/m/b6kW91rBZokAAAAC/thanos-thanos-snap.gif" width="600" alt="Thanos snapping his fingers">
+
+<sub>Thanos, <i>Avengers: Endgame</i> © Marvel · GIF Tenor orqali. snapdesk — muxlislar ruhida yaratilgan loyiha, Marvel'ga aloqasi yo'q.</sub>
+
+</div>
+
+## Qanday ishlaydi
+
+Xo'jayin yaqinlashyaptimi? Ekran oynalarga to'lib ketdimi? Yoki shunchaki o'zingizni Thanosdek his qilmoqchimisiz? **Snap qiling.**
+
+<div align="center">
+
+<img src="assets/demo.gif" width="700" alt="Oynalar birma-bir kulga aylanib, keyin qaytadi">
+
+<sub>Linux (GNOME) dagi kul effektining chizma tasviri. Windows'da oynalar shunchaki yig'iladi.</sub>
+
+</div>
+
+## Nega snapdesk
+
+| | |
+|---|---|
+| 🫰 **Qo'l tekkizmasdan** | Snapni mikrofon eshitadi |
+| ✨ **Kinodagidek** | Linux'da oynalar birma-bir kulga aylanadi, ovozi bilan |
+| 🧠 **Snapingizni o'rganadi** | Bir marta o'rgatasiz, snapni qarsakdan ajratadi |
+| 🔒 **Maxfiy** | Hech narsa yozib olinmaydi va yuborilmaydi |
+| 🆓 **Bepul** | Ochiq kodli, MIT litsenziyasi |
 
 ## Windows'ga o'rnatish
 
@@ -53,3 +90,11 @@ Javoblarni o'zgartirish yoki qayta o'rgatish uchun `install.bat` ni yana ishga t
 
 Tovush faqat kompyuteringizda qayta ishlanadi, **yozib olinmaydi va hech qayerga yuborilmaydi**.
 Faqat mashq tovushlarini tavsiflovchi raqamlar saqlanadi.
+
+---
+
+<div align="center">
+
+**Yoqdimi? Repo'ga ⭐ bosing. 🫰**
+
+</div>
