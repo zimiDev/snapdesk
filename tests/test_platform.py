@@ -9,7 +9,7 @@ from snapdesk.__main__ import parse
 class PlatformTest(unittest.TestCase):
     def test_default_action_per_system(self):
         with mock.patch.object(sys, 'platform', 'win32'):
-            self.assertIs(actions.choose(), actions.show_desktop_windows)
+            self.assertIs(actions.choose().fallback, actions.show_desktop_windows)
         with mock.patch.object(sys, 'platform', 'linux'):
             self.assertIs(actions.choose(), actions.toggle_gnome)
 

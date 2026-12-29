@@ -30,6 +30,8 @@ jobs:
         shell: cmd
       - run: if not exist "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\snapdesk.cmd" exit /b 1
         shell: cmd
+      - run: '"%LOCALAPPDATA%\snapdesk\venv\Scripts\python.exe" tests\windows_smoke.py'
+        shell: cmd
       - run: .\sound.bat
         shell: cmd
       - run: .\uninstall.bat

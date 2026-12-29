@@ -27,7 +27,7 @@ Boss walking by? Screen full of tabs? Just want to feel powerful? **Snap.**
 
 <img src="assets/demo.gif" width="700" alt="Windows crumbling to dust one by one, then returning">
 
-<sub>Illustration of the dust effect on Linux (GNOME). On Windows, windows minimise instead.</sub>
+<sub>Illustration of the dust effect.</sub>
 
 </div>
 
@@ -36,7 +36,7 @@ Boss walking by? Screen full of tabs? Just want to feel powerful? **Snap.**
 | | |
 |---|---|
 | 🫰 **Hands-free** | Your microphone hears the snap |
-| ✨ **Movie-style** | On Linux, windows crumble one by one, with a dust whoosh |
+| ✨ **Movie-style** | Windows crumble one by one, with a dust whoosh |
 | 🧠 **Learns your snap** | Teach it once, so it can tell a snap from a clap |
 | 🔒 **Private** | Nothing is recorded or sent anywhere |
 | 🆓 **Free** | Open source, MIT license |
@@ -122,7 +122,10 @@ For Uzbek instructions during teaching use `snapdesk calibrate --lang uz`.
 | Snap again | your windows come back |
 | Press **Win+D** (the **Super** key on Linux) | the same, from the keyboard |
 
-On Windows the windows are minimised. On Linux they crumble to dust one by one.
+The windows crumble to dust one by one. On Windows the effect needs OpenGL 3.3
+(almost any computer with its graphics driver installed); without it the windows
+are simply minimised. **Win+D** on Windows is the ordinary Windows shortcut, with
+no dust. Windows of programs run as administrator are not minimised.
 Wait about 3 seconds between snaps.
 
 ## Controls
@@ -185,6 +188,7 @@ You can skip it, but then some claps will count as snaps.
 | It does not hear my snap | Check that the microphone is allowed (Windows: Settings → Privacy & security → Microphone, allow desktop apps), then teach it again |
 | It reacts to other sounds | Choose two snaps, or teach it again |
 | Nothing happens at all | Check what it hears, see below |
+| Windows: windows minimise without dust | Update the graphics driver; try `snapdesk.exe demo` (see below for its location) |
 | Linux: `snapdesk: command not found` | Run `pipx ensurepath`, then open a new terminal |
 | Linux: snap is heard but windows stay | Run `gnome-extensions info snapdesk@snapdesk`; log out and in |
 

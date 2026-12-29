@@ -46,6 +46,7 @@ def parse(argv=None):
     snd = sub.add_parser('sound', help='switch the snap sound')
     snd.add_argument('state', choices=['on', 'off', 'toggle', 'test'])
     sub.add_parser('uninstall', help='stop starting at login')
+    sub.add_parser('demo', help='Windows: show the dust effect without snapping')
     return parser.parse_args(argv)
 
 
@@ -71,6 +72,11 @@ def main(argv=None):
                 sound.set_enabled(args.state == 'on' or
                                   args.state == 'toggle' and not sound.enabled())
             print('sound is ' + ('on' if sound.enabled() else 'off'))
+        elif args.mode == 'demo':
+            if sys.platform != 'win32':
+                raise SystemExit('demo is for Windows; on Linux press Win+D')
+            from . import dust
+            dust.demo()
         elif args.mode == 'uninstall':
             autostart.uninstall()
         elif args.mode == 'install':

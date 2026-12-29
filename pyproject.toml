@@ -9,7 +9,11 @@ description = "Snap your fingers to clear your desktop (Linux and Windows)"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
-dependencies = ["sounddevice; sys_platform == 'win32'"]
+dependencies = [
+    "sounddevice; sys_platform == 'win32'",
+    "moderngl; sys_platform == 'win32'",
+    "glfw>=2.7; sys_platform == 'win32'",
+]
 
 [project.scripts]
 snapdesk = "snapdesk.__main__:main"

@@ -28,7 +28,8 @@ def choose(command=None):
     if command:
         return lambda: subprocess.Popen(command, shell=True)
     if sys.platform == 'win32':
-        return show_desktop_windows
+        from .dust import Worker
+        return Worker(fallback=show_desktop_windows)
     if sys.platform.startswith('linux'):
         return toggle_gnome
     raise SystemExit('No default action on this system; use --command "..."')
