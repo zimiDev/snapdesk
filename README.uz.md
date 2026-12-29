@@ -22,7 +22,7 @@ O'chirish uchun **uninstall.bat** ni ikki marta bosing.
 | Tizim | Natija |
 |---|---|
 | Windows | barcha oynalar yig'iladi (Win+D kabi) |
-| Linux (GNOME) | oynalar kulga aylanadi |
+| Linux (GNOME) | oynalar birma-bir kulga aylanadi |
 
 Linux'ga o'rnatish: [inglizcha qo'llanmada](README.md#install-on-linux-gnome-50).
 

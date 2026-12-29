@@ -34,7 +34,7 @@ Log out and in, then:
 | System | Result |
 |---|---|
 | Windows | all windows minimise (the same as Win+D) |
-| Linux with GNOME | windows crumble to dust; Super+D does the same |
+| Linux with GNOME | windows crumble to dust one by one; Super+D does the same |
 
 ## Sound
 

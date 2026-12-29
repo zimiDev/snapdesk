@@ -8,7 +8,9 @@ import Shell from 'gi://Shell';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const DURATION = 1600; // ms
+const DURATION = 1600; // ms for one window
+const STAGGER = 650;   // ms between one window and the next
+const SPREAD = 4000;   // ms at most between the first and the last
 const PAD = 180;       // px of room around a window for the flying dust
 
 // snapdesk calls this when it hears a finger snap
@@ -185,11 +187,19 @@ export default class SnapDeskExtension extends Extension {
             return effect;
         });
 
-        const timeline = new Clutter.Timeline({actor: layer, duration: DURATION});
+        // one by one: the top window goes first, and the last to go returns first
+        const last = effects.length - 1;
+        const gap = last ? Math.min(STAGGER, SPREAD / last) : 0;
+        const delays = effects.map((_, i) => gap * (from < to ? last - i : i));
+
+        const timeline = new Clutter.Timeline({actor: layer, duration: DURATION + gap * last});
         this._running = {layer, timeline, hidden: []};
         timeline.connect('new-frame', () => {
-            const p = from + (to - from) * timeline.get_progress();
-            effects.forEach(e => e.set('progress', p));
+            const elapsed = timeline.get_elapsed_time();
+            effects.forEach((e, i) => {
+                const t = Math.min(Math.max((elapsed - delays[i]) / DURATION, 0), 1);
+                e.set('progress', from + (to - from) * t);
+            });
         });
         timeline.connect('completed', () => this._finish());
         timeline.start();
