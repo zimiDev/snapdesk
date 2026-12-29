@@ -9,8 +9,8 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const DURATION = 1600; // ms for one window
-const STAGGER = 650;   // ms between one window and the next
-const SPREAD = 4000;   // ms at most between the first and the last
+const STAGGER = 350;   // ms between one window and the next: they overlap
+const SPREAD = 2100;   // ms at most between the first and the last
 const PAD = 180;       // px of room around a window for the flying dust
 
 // snapdesk calls this when it hears a finger snap
@@ -37,12 +37,13 @@ float noise(vec2 p) {
                mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 }`;
 
-// The dust front sweeps from right to left; grains drift up and to the right.
+// Crumbling starts in the top right corner and spreads across; grains drift up and to the right.
 const CODE = `
 vec2 size = vec2(width, height);
 vec2 uv = cogl_tex_coord_in[0].st;
 vec2 px = uv * size;
-float order = (1.0 - uv.x) * 0.55 + noise(px / 45.0) * 0.45;
+float corner = length(vec2(1.0 - uv.x, uv.y)) / 1.414; // 0 at top right
+float order = corner * 0.7 + noise(px / 45.0) * 0.3;
 float t = clamp((progress * 1.55 - order) / 0.55, 0.0, 1.0);
 vec2 wind = vec2(150.0, -90.0)
           + (vec2(noise(px / 14.0), noise(px / 14.0 + 31.0)) - 0.5) * 170.0;
