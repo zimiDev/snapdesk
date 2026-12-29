@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snapdesk"
+version = "0.1.0"
+description = "Snap your fingers to clear your desktop (Linux and Windows)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["sounddevice; sys_platform == 'win32'"]
+
+[project.scripts]
+snapdesk = "snapdesk.__main__:main"
+
+[tool.setuptools]
+packages = ["snapdesk"]

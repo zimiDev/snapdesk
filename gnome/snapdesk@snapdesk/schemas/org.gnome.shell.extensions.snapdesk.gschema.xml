@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.snapdesk" path="/org/gnome/shell/extensions/snapdesk/">
+    <key name="snap-key" type="as">
+      <default>['&lt;Super&gt;d']</default>
+      <summary>Snap windows to dust / bring them back</summary>
+    </key>
+  </schema>
+</schemalist>

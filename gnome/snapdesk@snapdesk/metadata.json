@@ -1,0 +1,7 @@
+{
+  "uuid": "snapdesk@snapdesk",
+  "name": "Snap Desk",
+  "description": "Super+D turns every window to dust; press again to bring them back.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.snapdesk"
+}
