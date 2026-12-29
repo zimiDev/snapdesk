@@ -13,6 +13,7 @@ dependencies = ["sounddevice; sys_platform == 'win32'"]
 
 [project.scripts]
 snapdesk = "snapdesk.__main__:main"
+snapsound = "snapdesk.__main__:snapsound"
 
 [tool.setuptools]
 packages = ["snapdesk"]

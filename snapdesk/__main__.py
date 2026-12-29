@@ -1,8 +1,9 @@
 import argparse
 import os
 import sys
+import time
 
-from . import __version__, actions, audio, autostart, calibrate, model
+from . import __version__, actions, audio, autostart, calibrate, model, sound
 from .detector import THRESHOLD, Trigger, floats
 from .paths import data_dir
 
@@ -16,6 +17,10 @@ def listen(args, action):
                       log=log, trained=model.load())
     for data in audio.blocks():
         if trigger.feed(floats(data)) and action:
+            try:
+                sound.play()
+            except Exception as error:
+                print(f'sound failed: {error}', flush=True)
             try:
                 action()
             except Exception as error:     # a failed action must not end listening
@@ -38,8 +43,16 @@ def parse(argv=None):
     cal = sub.add_parser('calibrate', help='teach it your snap')
     cal.add_argument('--lang', choices=sorted(calibrate.TEXT), default='en')
     cal.add_argument('--add', action='store_true', help='keep earlier samples')
+    snd = sub.add_parser('sound', help='switch the snap sound')
+    snd.add_argument('state', choices=['on', 'off', 'toggle', 'test'])
     sub.add_parser('uninstall', help='stop starting at login')
     return parser.parse_args(argv)
+
+
+def snapsound(argv=None):
+    """Short command: snapsound [on|off|toggle|test]."""
+    argv = sys.argv[1:] if argv is None else argv
+    main(['sound', *(argv or ['toggle'])])
 
 
 def main(argv=None):
@@ -50,6 +63,14 @@ def main(argv=None):
     try:
         if args.mode == 'calibrate':
             calibrate.run(args.lang, args.add)
+        elif args.mode == 'sound':
+            if args.state == 'test':
+                sound.play()
+                time.sleep(sound.SECONDS + 0.3)   # let it finish before exiting
+            else:
+                sound.set_enabled(args.state == 'on' or
+                                  args.state == 'toggle' and not sound.enabled())
+            print('sound is ' + ('on' if sound.enabled() else 'off'))
         elif args.mode == 'uninstall':
             autostart.uninstall()
         elif args.mode == 'install':

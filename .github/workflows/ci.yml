@@ -30,5 +30,7 @@ jobs:
         shell: cmd
       - run: if not exist "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\snapdesk.cmd" exit /b 1
         shell: cmd
+      - run: .\sound.bat
+        shell: cmd
       - run: .\uninstall.bat
         shell: cmd

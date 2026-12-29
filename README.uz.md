@@ -26,6 +26,14 @@ O'chirish uchun **uninstall.bat** ni ikki marta bosing.
 
 Linux'ga o'rnatish: [inglizcha qo'llanmada](README.md#install-on-linux-gnome-50).
 
+## Ovoz
+
+Har snapda qisqa "kul sochilishi" ovozi chiqadi. O'chirish yoki qayta yoqish uchun
+**sound.bat** ni ikki marta bosing (Windows) yoki `snapsound off` / `snapsound on`
+deb yozing (`snapsound` o'zi holatni almashtiradi).
+Darhol kuchga kiradi. O'z ovozingizni qo'ymoqchi bo'lsangiz, uni `custom.wav` nomi
+bilan (2 soniyadan qisqa) `%APPDATA%\snapdesk` yoki `~/.local/share/snapdesk` ga qo'ying.
+
 ## Snapingizni o'rgatish
 
 Har kimning qo'li va mikrofoni har xil. O'rnatish paytida snap qilasiz, qarsak

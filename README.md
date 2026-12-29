@@ -36,6 +36,13 @@ Log out and in, then:
 | Windows | all windows minimise (the same as Win+D) |
 | Linux with GNOME | windows crumble to dust; Super+D does the same |
 
+## Sound
+
+A short whoosh of dust plays on every snap. To switch it off or on again,
+double-click **sound.bat** (Windows) or type `snapsound off` / `snapsound on`
+(`snapsound` alone switches). It takes effect at once. To use your own sound, save it as `custom.wav` (under 2 seconds)
+in `%APPDATA%\snapdesk` or `~/.local/share/snapdesk`.
+
 ## Teaching it your snap
 
 Every hand and microphone is different. During setup you snap, clap and make
