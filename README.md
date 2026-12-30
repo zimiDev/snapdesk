@@ -178,6 +178,10 @@ A short whoosh of dust plays on every snap. To use your own sound, save it as
 `custom.wav` (under 2 seconds) in `%APPDATA%\snapdesk` (Windows) or
 `~/.local/share/snapdesk` (Linux).
 
+On Linux, windows coming back have their own rising sound. Your own file for that
+is `custom-return.wav`, also under 2.3 seconds. Log out and in after updating so
+GNOME loads the new extension.
+
 ## Teaching it your snap
 
 Every hand and microphone is different. You snap, clap and make ordinary noise,

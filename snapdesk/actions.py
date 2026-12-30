@@ -14,6 +14,7 @@ def show_desktop_windows():
 
 
 def toggle_gnome():
+    """Return 'snap', 'restore', or '' when there was nothing to do."""
     result = subprocess.run(
         ['gdbus', 'call', '--session', '--dest', 'org.gnome.Shell',
          '--object-path', '/io/github/snapdesk',
@@ -21,6 +22,9 @@ def toggle_gnome():
         capture_output=True, text=True, timeout=5)
     if result.returncode:
         raise RuntimeError('GNOME extension not reachable: ' + result.stderr.strip())
+    # an extension from before this answer existed replies "()"
+    replies = {"('restore',)": 'restore', "('',)": ''}
+    return replies.get(result.stdout.strip(), 'snap')
 
 
 def choose(command=None):

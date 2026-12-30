@@ -17,14 +17,22 @@ def listen(args, action):
                       log=log, trained=model.load())
     for data in audio.blocks():
         if trigger.feed(floats(data)) and action:
-            try:
-                sound.play()
-            except Exception as error:
-                print(f'sound failed: {error}', flush=True)
-            try:
-                action()
-            except Exception as error:     # a failed action must not end listening
-                print(f'action failed: {error}', flush=True)
+            perform(action)
+
+
+def perform(action):
+    """Run the action, then the sound that fits what it did."""
+    done = None
+    try:
+        done = action()
+    except Exception as error:     # a failed action must not end listening
+        print(f'action failed: {error}', flush=True)
+    if done == '':                 # nothing happened, so stay quiet
+        return
+    try:
+        sound.play('restore' if done == 'restore' else 'snap')
+    except Exception as error:
+        print(f'sound failed: {error}', flush=True)
 
 
 def parse(argv=None):

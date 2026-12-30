@@ -17,7 +17,9 @@ const PAD = 180;       // px of room around a window for the flying dust
 const IFACE = `
 <node>
   <interface name="io.github.snapdesk.SnapDesk">
-    <method name="Toggle"/>
+    <method name="Toggle">
+      <arg type="s" direction="out" name="action"/>
+    </method>
   </interface>
 </node>`;
 
@@ -73,8 +75,9 @@ export default class SnapDeskExtension extends Extension {
         this._running = null;
         this._dbus = Gio.DBusExportedObject.wrapJSObject(IFACE, {
             Toggle: () => {
-                if (Main.actionMode === Shell.ActionMode.NORMAL)
-                    this._toggle();
+                // the listener picks its sound from the answer
+                return Main.actionMode === Shell.ActionMode.NORMAL
+                    ? this._toggle() : '';
             },
         });
         this._dbus.export(Gio.DBus.session, '/io/github/snapdesk');
@@ -101,12 +104,11 @@ export default class SnapDeskExtension extends Extension {
 
     _toggle() {
         if (this._running)
-            return;
+            return '';
         const actors = this._visible();
         if (actors.some(a => a.meta_window.can_minimize()))
-            this._snap(actors);
-        else
-            this._unsnap();
+            return this._snap(actors);
+        return this._unsnap();
     }
 
     _snap(actors) {
@@ -119,7 +121,7 @@ export default class SnapDeskExtension extends Extension {
                 x: actor.x, y: actor.y, width: actor.width, height: actor.height});
         }
         if (!items.length)
-            return;
+            return '';
 
         const known = new Set(items.map(i => i.window));
         this._snapped = this._snapped.filter(i => i.window.minimized && !known.has(i.window))
@@ -135,6 +137,7 @@ export default class SnapDeskExtension extends Extension {
                 window.minimize();
             }
         }
+        return 'snap';
     }
 
     _unsnap() {
@@ -143,7 +146,7 @@ export default class SnapDeskExtension extends Extension {
         const items = this._snapped.filter(i =>
             alive.has(i.window) && i.window.located_on_workspace(workspace));
         if (!items.length)
-            return;
+            return '';
         this._snapped = this._snapped.filter(i => !items.includes(i));
         this._animate(items, 1, 0);
 
@@ -157,6 +160,7 @@ export default class SnapDeskExtension extends Extension {
             }
         }
         items[items.length - 1].window.activate(global.get_current_time());
+        return 'restore';
     }
 
     _animate(items, from, to) {

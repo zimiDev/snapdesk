@@ -5,7 +5,7 @@ import wave
 from unittest import mock
 
 from snapdesk import sound
-from snapdesk.__main__ import snapsound
+from snapdesk.__main__ import perform, snapsound
 
 
 class SoundTest(unittest.TestCase):
@@ -26,6 +26,27 @@ class SoundTest(unittest.TestCase):
     def test_built_in_sound_is_shorter_than_two_seconds(self):
         with wave.open(str(sound.path())) as file:
             self.assertLess(file.getnframes() / file.getframerate(), 2)
+
+    def test_return_sound_ends_within_the_cooldown(self):
+        with wave.open(str(sound.path('restore'))) as file:
+            self.assertAlmostEqual(file.getnframes() / file.getframerate(),
+                                   sound.RETURN_SECONDS, places=2)
+        self.assertLess(sound.RETURN_SECONDS, 2.5)
+
+    def test_own_return_sound_wins(self):
+        own = sound.path('restore').with_name('custom-return.wav')
+        own.touch()
+        self.assertEqual(sound.path('restore'), own)
+        self.assertNotEqual(sound.path(), own)
+
+    def test_sound_follows_what_the_action_did(self):
+        for done, expected in (('snap', 'snap'), ('restore', 'restore'), (None, 'snap')):
+            with mock.patch.object(sound, 'play') as play:
+                perform(lambda: done)
+            play.assert_called_once_with(expected)
+        with mock.patch.object(sound, 'play') as play:
+            perform(lambda: '')
+        play.assert_not_called()
 
     def test_switched_off_plays_nothing(self):
         sound.set_enabled(False)
