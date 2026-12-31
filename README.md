@@ -1,34 +1,45 @@
 <div align="center">
 
-<img src="assets/mystic-cover.svg" alt="SnapDesk: hide windows with a finger snap; snap again to restore." width="100%">
+# 🫰 snapdesk
 
-**SnapDesk is a free desktop utility for Windows and Linux (GNOME 50).**
+### Snap your fingers. Your desktop turns to dust.
+
+**One snap clears the screen. Another brings everything back.** No keys, no mouse.
 
 [![CI](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-9576cc?labelColor=0d0b13)](LICENSE)
+![Windows](https://img.shields.io/badge/Windows-supported-0078D4)
+![Linux GNOME 50](https://img.shields.io/badge/Linux-GNOME%2050-E8772E)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**[Install on Windows](#install-on-windows)** · **[Install on Linux](#install-on-linux-gnome-50)**
+[**Install on Windows**](#install-on-windows) · [**Install on Linux**](#install-on-linux-gnome-50)
+
+<img src="https://media1.tenor.com/m/b6kW91rBZokAAAAC/thanos-thanos-snap.gif" width="600" alt="Thanos snapping his fingers">
+
+<sub>Thanos, <i>Avengers: Endgame</i> © Marvel · GIF via Tenor. snapdesk is a fan-inspired project, not affiliated with Marvel.</sub>
 
 </div>
 
-## How it works
+## See it in action
 
-1. Snap your fingers. Your open windows disappear, revealing the desktop.
-2. Snap again. The same windows come back.
-
-Your microphone detects the snap locally. Your apps stay open; nothing is deleted.
+Boss walking by? Screen full of tabs? Just want to feel powerful? **Snap.**
 
 <div align="center">
 
-<img src="assets/demo.gif" width="700" alt="Illustration: windows disappear and then return.">
+<img src="assets/demo.gif" width="700" alt="Windows crumbling to dust one by one, then returning">
 
-<sub>Illustration of the dust animation. On Windows without compatible graphics, windows simply minimize.</sub>
+<sub>Illustration of the dust effect.</sub>
 
 </div>
 
-- No keyboard or mouse needed.
-- Optional calibration helps distinguish snaps from claps.
-- Audio processing stays on your computer.
+## Why snapdesk
+
+| | |
+|---|---|
+| 🫰 **Hands-free** | Your microphone hears the snap |
+| ✨ **Movie-style** | Windows crumble one by one, with a dust whoosh |
+| 🧠 **Learns your snap** | Teach it once, so it can tell a snap from a clap |
+| 🔒 **Private** | Nothing is recorded or sent anywhere |
+| 🆓 **Free** | Open source, MIT license |
 
 ## Before you start
 
@@ -214,16 +225,6 @@ Only numbers describing your practice sounds are saved.
 
 On Windows the program is in `%LOCALAPPDATA%\snapdesk\venv\Scripts\snapdesk.exe`.
 
-## Inspiration
-
-<div align="center">
-
-<img src="https://media1.tenor.com/m/b6kW91rBZokAAAAC/thanos-thanos-snap.gif" width="420" alt="Thanos snapping his fingers">
-
-<sub>Inspired by the snap in <i>Avengers: Endgame</i> © Marvel · GIF via Tenor. SnapDesk is not affiliated with Marvel.</sub>
-
-</div>
-
 ## License
 
 MIT
@@ -232,8 +233,6 @@ MIT
 
 <div align="center">
 
-**Snap. Hide. Restore.**<br>
-
-<sub>Built by <a href="https://github.com/zimiDev">ZimiDev</a> · <a href="https://zimi.uz/">zimi.uz</a></sub>
+**Liked it? Give the repo a ⭐ and snap responsibly. 🫰**
 
 </div>
