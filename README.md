@@ -1,45 +1,60 @@
 <div align="center">
 
-# 🫰 snapdesk
+<img src="assets/mystic-cover.svg" alt="SnapDesk — Make your desktop vanish. One snap to hide, another to restore." width="100%">
 
-### Snap your fingers. Your desktop turns to dust.
+<h3>Turn a gesture into a little bit of magic.</h3>
 
-**One snap clears the screen. Another brings everything back.** No keys, no mouse.
+**Snap your fingers to clear the desktop. Snap again to bring it back.**
 
 [![CI](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/zimiDev/snapdesk/actions/workflows/ci.yml)
-![Windows](https://img.shields.io/badge/Windows-supported-0078D4)
-![Linux GNOME 50](https://img.shields.io/badge/Linux-GNOME%2050-E8772E)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Windows](https://img.shields.io/badge/Windows-supported-382257?labelColor=0d0b13)
+![Linux GNOME 50](https://img.shields.io/badge/Linux-GNOME%2050-6346a1?labelColor=0d0b13)
+[![License: MIT](https://img.shields.io/badge/license-MIT-9576cc?labelColor=0d0b13)](LICENSE)
 
-[**Install on Windows**](#install-on-windows) · [**Install on Linux**](#install-on-linux-gnome-50)
-
-<img src="https://media1.tenor.com/m/b6kW91rBZokAAAAC/thanos-thanos-snap.gif" width="600" alt="Thanos snapping his fingers">
-
-<sub>Thanos, <i>Avengers: Endgame</i> © Marvel · GIF via Tenor. snapdesk is a fan-inspired project, not affiliated with Marvel.</sub>
+[See the effect](#see-it-in-action) · [Windows installation](#install-on-windows) · [Linux installation](#install-on-linux-gnome-50)
 
 </div>
+
+---
 
 ## See it in action
 
-Boss walking by? Screen full of tabs? Just want to feel powerful? **Snap.**
-
 <div align="center">
 
-<img src="assets/demo.gif" width="700" alt="Windows crumbling to dust one by one, then returning">
+<img src="assets/demo.gif" width="700" alt="Illustration of desktop windows dissolving into particles and returning">
 
-<sub>Illustration of the dust effect.</sub>
+<sub>Illustration of the dust effect. Actual effects depend on the supported desktop and graphics setup.</sub>
 
 </div>
 
+| **01 — Vanish** | **02 — Return** |
+| :--- | :--- |
+| Snap. The windows dissolve or minimize. | Snap again. Your windows return. |
+| No keyboard or mouse required. | They are hidden, not deleted. |
+
+## The idea
+
+<div align="center">
+
+<img src="https://media1.tenor.com/m/b6kW91rBZokAAAAC/thanos-thanos-snap.gif" width="360" alt="Thanos snapping his fingers">
+
+<sub>The cinematic inspiration: Thanos, <i>Avengers: Endgame</i> © Marvel · GIF via Tenor. SnapDesk is a fan-inspired project, not affiliated with Marvel.</sub>
+
+</div>
+
+The snap is the interface. A local sound detector listens for a gesture, and your desktop responds. It's a small interaction experiment inspired by the idea that software can feel a little less ordinary.
+
 ## Why snapdesk
 
-| | |
-|---|---|
-| 🫰 **Hands-free** | Your microphone hears the snap |
-| ✨ **Movie-style** | Windows crumble one by one, with a dust whoosh |
-| 🧠 **Learns your snap** | Teach it once, so it can tell a snap from a clap |
-| 🔒 **Private** | Nothing is recorded or sent anywhere |
-| 🆓 **Free** | Open source, MIT license |
+| Feature | What it does |
+| :--- | :--- |
+| Hands-free | Recognizes a finger snap through your microphone. |
+| Dust effect | Dissolves windows on supported setups, with a minimization fallback on Windows. |
+| Personal calibration | Learns to distinguish your snap from other sounds. |
+| Local processing | Audio is processed on your computer, not sent to a server. |
+| Open source | MIT licensed. No purchase required. |
+
+---
 
 ## Before you start
 
@@ -233,6 +248,8 @@ MIT
 
 <div align="center">
 
-**Liked it? Give the repo a ⭐ and snap responsibly. 🫰**
+**The desktop is yours. Make it vanish responsibly.**<br>
+
+<sub>Built by <a href="https://github.com/zimiDev">ZimiDev</a> · <a href="https://zimi.uz/">zimi.uz</a></sub>
 
 </div>
