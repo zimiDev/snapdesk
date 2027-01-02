@@ -34,6 +34,7 @@ def unit_text(python, options):
 def install(options):
     if sys.platform == 'win32':
         path = windows_entry()
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(windows_script(sys.executable, options))
     else:
         path = systemd_unit()
