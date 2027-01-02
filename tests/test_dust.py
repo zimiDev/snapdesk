@@ -1,5 +1,6 @@
 import threading
 import unittest
+from unittest import mock
 
 from snapdesk import dust
 
@@ -47,9 +48,12 @@ class FakeOverlay:
 
 class DustTest(unittest.TestCase):
     def setUp(self):
-        dust.SETTLE = 0
+        patch = mock.patch.object(dust, "SETTLE", 0)
+        patch.start()
+        self.addCleanup(patch.stop)
         self.system, self.overlay = FakeSystem(), FakeOverlay()
-        self.desktop = dust.Desktop(self.system, self.overlay)
+        self.sounds = []
+        self.desktop = dust.Desktop(self.system, self.overlay, play=self.sounds.append)
 
     def test_snap_then_snap_again_restores(self):
         self.desktop.toggle()
@@ -58,6 +62,7 @@ class DustTest(unittest.TestCase):
         self.assertEqual(self.system.windows(), [1, 2])
         self.assertEqual(self.overlay.runs, [(2, 0.0, 1.0), (2, 1.0, 0.0)])
         self.assertFalse(self.overlay.shown)
+        self.assertEqual(self.sounds, ["snap", "restore"])
 
     def test_windows_return_even_if_drawing_fails(self):
         self.desktop.toggle()
@@ -79,8 +84,35 @@ class DustTest(unittest.TestCase):
         def broken():
             raise RuntimeError('no OpenGL')
 
-        dust.Worker(done.set, create=broken)()
+        worker = dust.Worker(lambda: None, create=broken, play=lambda kind: done.set())
+        self.assertEqual(worker(), '')
         self.assertTrue(done.wait(2))
+
+    def test_no_visible_or_saved_windows_is_silent(self):
+        self.system.min.clear()
+        self.desktop.toggle()
+        self.assertEqual(self.sounds, [])
+        self.assertEqual(self.overlay.runs, [])
+
+    def test_busy_worker_does_not_schedule_or_play_again(self):
+        entered, release, finished = threading.Event(), threading.Event(), threading.Event()
+
+        class SlowDesktop:
+            overlay = mock.Mock()
+            def toggle(self):
+                entered.set()
+                release.wait(2)
+                finished.set()
+
+        worker = dust.Worker(mock.Mock(), create=SlowDesktop, play=mock.Mock())
+        self.assertEqual(worker(), '')
+        self.assertTrue(entered.wait(2))
+        self.assertEqual(worker(), '')
+        self.assertTrue(worker.snaps.empty())
+        release.set()
+        self.assertTrue(finished.wait(2))
+        worker.play.assert_not_called()
+
 
 
 if __name__ == '__main__':

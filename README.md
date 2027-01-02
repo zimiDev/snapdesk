@@ -55,16 +55,20 @@ macOS is not supported.
 
 No programming needed.
 
-**1. Download.** On this page press the green **Code** button, then **Download ZIP**.
+**1. Download.** From [Releases](https://github.com/zimiDev/snapdesk/releases),
+download `snapdesk-0.1.0-windows.zip` once a release is available.
+Before a release is published, you can download the source using **Code → Download ZIP**.
+The release bundle contains the Python wheel and installer, not a signed standalone executable.
+Internet access is required for missing Python dependencies.
 
-**2. Unpack.** Open your **Downloads** folder, right-click `snapdesk-main.zip`,
+**2. Unpack.** Open your **Downloads** folder, right-click the downloaded ZIP,
 choose **Extract All**, then **Extract**. Do not run files from inside the ZIP.
 
 **3. Run.** Open the extracted folder and double-click **install.bat**.
 
-> If "Windows protected your PC" appears, press **More info**, then **Run anyway**.
-> It appears because the file is not signed. You can open `install.bat` in
-> Notepad first to see what it does.
+> The installer is unsigned. Verify the downloaded archive against the release's
+> checksum and inspect `install.bat` in Notepad before running it. Do not
+> bypass security warnings for files from untrusted sources.
 
 **4. Answer the questions** by pressing a key:
 
@@ -94,7 +98,18 @@ Open the **Terminal** app and run these one block at a time.
     # Fedora
     sudo dnf install git pipx pipewire-utils glib2
 
-**3. Download and install.**
+**3. Download and install.** For a published release, download
+`snapdesk-0.1.0-linux-gnome50.tar.gz` from [Releases](https://github.com/zimiDev/snapdesk/releases)
+and verify it with the SHA-256 manifest. Then, in the download directory:
+
+    tar -xzf snapdesk-0.1.0-linux-gnome50.tar.gz
+    cd snapdesk-0.1.0
+    pipx install ./snapdesk-0.1.0-py3-none-any.whl
+    pipx ensurepath
+    mkdir -p ~/.local/share/gnome-shell/extensions
+    cp -r gnome/snapdesk@snapdesk ~/.local/share/gnome-shell/extensions/
+
+Alternatively, from source:
 
     git clone https://github.com/zimiDev/snapdesk
     cd snapdesk
@@ -120,7 +135,9 @@ For Uzbek instructions during teaching use `snapdesk calibrate --lang uz`.
 | Snap | the screen is cleared |
 | Snap again | your windows come back |
 
-The windows crumble to dust one by one. On Windows the effect needs OpenGL 3.3
+The windows crumble to dust one by one. On Windows, individual grains drift beyond
+the original window before fading; restoration reverses the same animation.
+The Windows effect needs OpenGL 3.3
 (almost any computer with its graphics driver installed); without it the windows
 are simply minimised. **Win+D** (**Super+D** on Linux) stays your system's ordinary
 show-desktop shortcut, with no dust. Windows of programs run as administrator are not minimised.
@@ -153,7 +170,11 @@ Keep the extracted folder: you need these files later.
 | Require two snaps | `snapdesk install --double`, then `systemctl --user restart snapdesk` |
 | Go back to one snap | `snapdesk install`, then `systemctl --user restart snapdesk` |
 
-**Update** (inside the `snapdesk` folder), then log out and in:
+**Update:** if you installed a release, extract the new Linux bundle,
+run `pipx install --force ./snapdesk-*.whl` inside it, copy its bundled GNOME
+extension as above, then log out and in.
+
+For a source installation only (inside your cloned `snapdesk` folder), then log out and in:
 
     git pull
     pipx install --force .
@@ -174,13 +195,14 @@ showing the desktop):
 
 ## Sound
 
-A short whoosh of dust plays on every snap. To use your own sound, save it as
+A textured dust whoosh plays when the animation starts. To use your own sound, save it as
 `custom.wav` (under 2 seconds) in `%APPDATA%\snapdesk` (Windows) or
 `~/.local/share/snapdesk` (Linux).
 
-On Linux, windows coming back have their own rising sound. Your own file for that
-is `custom-return.wav`, also under 2.3 seconds. Log out and in after updating so
-GNOME loads the new extension.
+Windows and GNOME play a distinct rising effect when restoring windows with the
+animated backend. Your own file for that is `custom-return.wav`, under 2.3 seconds.
+Updated built-in effects are regenerated automatically; custom WAVs are preserved.
+Log out and in after updating so GNOME loads the new extension.
 
 ## Teaching it your snap
 
@@ -224,6 +246,20 @@ Only numbers describing your practice sounds are saved.
     python -m unittest                   # tests
 
 On Windows the program is in `%LOCALAPPDATA%\snapdesk\venv\Scripts\snapdesk.exe`.
+
+## Verify a release bundle
+
+Compare each downloaded archive with the matching line in `SHA256SUMS.txt`:
+
+    # Linux (from the download directory; lists missing archives too)
+    sha256sum -c SHA256SUMS.txt --ignore-missing
+
+    # Windows PowerShell (compare the output with SHA256SUMS.txt)
+    Get-FileHash .\snapdesk-0.1.0-windows.zip -Algorithm SHA256
+
+Release packages use a Python wheel with a platform-specific installer or
+GNOME extension. Automated package smoke tests do not replace physical
+microphone, audio and desktop-rendering testing.
 
 ## License
 

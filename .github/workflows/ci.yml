@@ -26,6 +26,9 @@ jobs:
       SNAPDESK_CI: "1"
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - run: .\install.bat
         shell: cmd
       - run: if not exist "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\snapdesk.cmd" exit /b 1
@@ -36,3 +39,69 @@ jobs:
         shell: cmd
       - run: .\uninstall.bat
         shell: cmd
+  gpu-dust-headless:
+    runs-on: ubuntu-latest
+    env:
+      SNAPDESK_REQUIRE_GPU_TEST: "1"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1-mesa-dri
+      - run: pip install . moderngl glcontext
+      - run: python -m unittest tests.test_gpu_dust -v
+  release-bundles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/build_release.py
+      - run: cd dist && sha256sum -c SHA256SUMS.txt
+      - name: Linux bundle smoke test
+        run: |
+          mkdir /tmp/snapdesk-bundle
+          tar -xzf dist/snapdesk-*-linux-gnome50.tar.gz -C /tmp/snapdesk-bundle
+          python -m venv /tmp/snapdesk-venv
+          /tmp/snapdesk-venv/bin/pip install --no-deps /tmp/snapdesk-bundle/snapdesk-*/*.whl
+          (cd /tmp && /tmp/snapdesk-venv/bin/snapdesk --version && /tmp/snapdesk-venv/bin/snapdesk --help)
+          test -f /tmp/snapdesk-bundle/snapdesk-*/gnome/snapdesk@snapdesk/extension.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-bundles
+          path: dist/
+          if-no-files-found: error
+  windows-release-smoke:
+    needs: release-bundles
+    runs-on: windows-latest
+    env:
+      SNAPDESK_CI: "1"
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-bundles
+          path: dist
+      - name: Verify and extract Windows bundle
+        shell: pwsh
+        run: |
+          $archive = Get-Item dist/snapdesk-*-windows.zip
+          $expected = (Get-Content dist/SHA256SUMS.txt | Where-Object { $_.EndsWith($archive.Name) }).Split(' ')[0]
+          if ((Get-FileHash $archive.FullName -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'Checksum mismatch' }
+          Expand-Archive $archive.FullName -DestinationPath bundle
+          Set-Location (Get-ChildItem bundle -Directory).FullName
+          & cmd /c install.bat
+          if ($LASTEXITCODE -ne 0) { throw 'Installer failed' }
+          & "$env:LOCALAPPDATA\snapdesk\venv\Scripts\snapdesk.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw 'CLI failed' }
+          & "$env:LOCALAPPDATA\snapdesk\venv\Scripts\snapdesk.exe" --help
+          if ($LASTEXITCODE -ne 0) { throw 'CLI failed' }
+          & cmd /c uninstall.bat
+          if ($LASTEXITCODE -ne 0) { throw 'Uninstall failed' }
+          if (Test-Path "$env:LOCALAPPDATA\snapdesk\venv") { throw 'Virtual environment remains' }
+          if (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\snapdesk.cmd") { throw 'Startup entry remains' }

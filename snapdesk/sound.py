@@ -10,9 +10,11 @@ import wave
 from .paths import data_dir
 
 RATE = 22050
-SECONDS = 0.9          # shorter than the cooldown, so it cannot trigger itself
-RETURN_SECONDS = 2.3   # the windows coming back; also under the cooldown
-HIT = 1.45             # s; the windows are nearly whole again here
+# Original non-musical effects, aligned to the first window's animation.
+SECONDS = 1.6
+RETURN_SECONDS = 1.9
+HIT = 1.45
+SOUND_REVISION = 2  # regenerate built-ins after an upgrade, keep custom WAVs
 
 
 def switch_file():
@@ -31,44 +33,42 @@ def set_enabled(on):
         switch_file().touch()
 
 
+def _dust(restore):
+    """Layered filtered noise: airborne grit, low air pressure and a soft tail."""
+    rng = random.Random(3 if restore else 7)
+    duration = RETURN_SECONDS if restore else SECONDS
+    fast = slow = bass = 0.0
+    out = []
+    for i in range(int(RATE * duration)):
+        t = i / RATE
+        white = rng.uniform(-1, 1)
+        fast += 0.27 * (white - fast)
+        slow += 0.045 * (white - slow)
+        bass += 0.008 * (white - bass)
+        grit = fast - slow
+        air = slow - bass
+        if restore:
+            swell = min(t / HIT, 1.0) ** 1.7 * math.exp(-max(0, t - HIT) * 8)
+            impact = math.exp(-((t - HIT) / 0.12) ** 2)
+            x = swell * (grit * 0.65 + air * 1.4) + impact * bass * 2.6
+        else:
+            bloom = min(t / 0.17, 1.0) * math.exp(-t * 2.5)
+            x = bloom * (grit * (1.0 - 0.55 * t / duration) + air * 1.7 + bass * 0.7)
+        # Soft endpoints, no sharp impulse or recognizable musical motif.
+        fade = min(t / 0.025, (duration - t) / 0.10, 1.0)
+        out.append(x * fade)
+    scale = 20000 / max(map(abs, out))
+    return array.array('h', [int(x * scale) for x in out])
+
+
 def synth():
-    """A soft whoosh of blowing dust, darkening as it fades, as 16-bit samples."""
-    rng = random.Random(7)
-    total = int(RATE * SECONDS)
-    low, out = 0.0, []
-    for i in range(total):
-        t = i / total
-        low += (0.5 - 0.44 * t) * (rng.uniform(-1, 1) - low)
-        envelope = min(1.0, t / 0.08) * (1 - t) ** 2
-        grain = rng.uniform(-1, 1) if rng.random() < 0.004 * (1 - t) else 0.0
-        out.append(max(-1.0, min(1.0, (low * 0.9 + grain * 0.5) * envelope)))
-    return array.array('h', [int(x * 22000) for x in out])
+    """A soft, textured dispersal whoosh."""
+    return _dust(False)
 
 
 def synth_return():
-    """Ash rushing back, rising tones, then a deep hit with a ringing chord."""
-    rng = random.Random(3)
-    low, out = 0.0, []
-    for i in range(int(RATE * RETURN_SECONDS)):
-        t = i / RATE
-        rise = min(t / HIT, 1.0)
-        after = max(t - HIT, 0.0)
-        low += (0.04 + 0.56 * rise ** 2) * (rng.uniform(-1, 1) - low)
-        swell = rise ** 2.2 * math.exp(-after * 14)
-        grain = rng.uniform(-1, 1) if rng.random() < 0.003 * rise ** 2 * (t < HIT) else 0.0
-        x = low * swell * 0.9 + grain * 0.25
-        for k, freq in enumerate((293.7, 440.0, 587.3, 880.0)):    # gliding up an octave
-            phase = 2 * math.pi * freq * (0.5 * t + 0.25 * min(t, HIT) ** 2 / HIT + 0.5 * after)
-            x += math.sin(phase) * swell * (0.7 + 0.3 * math.sin(2 * math.pi * (7 + k) * t)) * 0.07
-        if t >= HIT:
-            attack = min(after / 0.008, 1.0)
-            boom = math.sin(2 * math.pi * (42 * after + 3.5 * (1 - math.exp(-after * 10))))
-            x += boom * math.exp(-after * 4) * 0.75 * attack
-            for freq, level in ((587.3, 0.14), (740.0, 0.10), (880.0, 0.09), (1174.7, 0.07)):
-                x += math.sin(2 * math.pi * freq * after) * math.exp(-after * 3.2) * level * attack
-        out.append(x * min((RETURN_SECONDS - t) / 0.3, 1.0))
-    scale = 22000 / max(map(abs, out))
-    return array.array('h', [int(x * scale) for x in out])
+    """A rising rush of dust and a soft settling low-frequency hit."""
+    return _dust(True)
 
 
 def path(kind='snap'):
@@ -80,7 +80,7 @@ def path(kind='snap'):
     custom = data_dir() / ('custom-return.wav' if back else 'custom.wav')
     if custom.exists():
         return custom
-    built_in = data_dir() / ('return.wav' if back else 'snap.wav')
+    built_in = data_dir() / (f'return-v{SOUND_REVISION}.wav' if back else f'snap-v{SOUND_REVISION}.wav')
     if not built_in.exists():
         data_dir().mkdir(parents=True, exist_ok=True)
         samples = synth_return() if back else synth()

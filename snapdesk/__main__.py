@@ -27,6 +27,7 @@ def perform(action):
         done = action()
     except Exception as error:     # a failed action must not end listening
         print(f'action failed: {error}', flush=True)
+        return
     if done == '':                 # nothing happened, so stay quiet
         return
     try:

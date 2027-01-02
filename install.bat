@@ -9,6 +9,7 @@ set "PY=py -3"
 set "PY=python"
 %PY% -c "import sys; sys.exit(sys.version_info < (3, 9))" >nul 2>&1 && goto found
 
+if defined SNAPDESK_CI goto failed
 echo Python is needed and was not found.
 choice /m "Install it now"
 if errorlevel 2 goto manual
@@ -23,11 +24,17 @@ echo Install Python from https://www.python.org/downloads/ and run install.bat a
 goto failed
 
 :found
-powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='pythonw.exe'\" | Where-Object { $_.CommandLine -like '*snapdesk listen*' } | ForEach-Object { Stop-Process -Id $_.ProcessId }" >nul 2>&1
+powershell -NoProfile -NonInteractive -Command "$ErrorActionPreference = 'Stop'; Get-CimInstance Win32_Process -Filter 'Name=''pythonw.exe''' | Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($env:VENV + '\Scripts\pythonw.exe', [StringComparison]::OrdinalIgnoreCase) -ge 0 -and $_.CommandLine -like '*-m snapdesk listen*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -ErrorAction Stop }" >nul 2>&1
+if errorlevel 1 goto failed
 echo [1/3] Installing snapdesk, please wait...
 %PY% -m venv "%VENV%"
 if errorlevel 1 goto failed
-"%VENV%\Scripts\python.exe" -m pip install --quiet --upgrade .
+set "PACKAGE="
+for %%W in ("%~dp0snapdesk-*.whl") do if exist "%%~fW" set "PACKAGE=%%~fW"
+if not defined PACKAGE set "PACKAGE=."
+"%VENV%\Scripts\python.exe" -m pip install --quiet --upgrade --force-reinstall "%PACKAGE%"
+if errorlevel 1 goto failed
+"%VENV%\Scripts\python.exe" -m pip check
 if errorlevel 1 goto failed
 if defined SNAPDESK_CI goto autostart
 
@@ -54,13 +61,16 @@ if errorlevel 1 goto failed
 if defined SNAPDESK_CI exit /b 0
 call "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\snapdesk.cmd"
 echo.
+if errorlevel 1 goto failed
 echo Done! snapdesk is listening. Snap your fingers.
 goto end
 
 :failed
 echo.
 echo Setup did not finish. Copy the messages above into a GitHub issue.
-if defined SNAPDESK_CI exit /b 1
+if not defined SNAPDESK_CI pause
+exit /b 1
 
 :end
 pause
+exit /b 0
